@@ -1,0 +1,21 @@
+#==============================================================================
+# DEVSECOPS SUPPLY CHAIN LAB COMPOSE STACK
+#==============================================================================
+
+services:
+  app:
+    build:
+      context: ./app
+    image: devsecops-supply-chain-lab-app:local
+    ports:
+      - "8082:8080"
+    healthcheck:
+      test:
+        - CMD
+        - node
+        - -e
+        - fetch('http://127.0.0.1:8080/health').then((response) => { if (!response.ok) process.exit(1); }).catch(() => process.exit(1));
+      interval: 15s
+      timeout: 5s
+      retries: 3
+      start_period: 10s

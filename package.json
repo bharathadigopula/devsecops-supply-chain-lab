@@ -1,0 +1,10 @@
+{
+  "name": "devsecops-supply-chain-lab",
+  "version": "1.0.0",
+  "private": true,
+  "type": "module",
+  "scripts": {
+    "test": "node --check app/src/server.js",
+    "validate": "./scripts/validate-local.sh"
+  }
+}

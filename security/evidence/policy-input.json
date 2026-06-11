@@ -1,0 +1,22 @@
+{
+  "image": {
+    "name": "devsecops-supply-chain-lab-app",
+    "baseImagePinnedByDigest": true,
+    "runsAsNonRoot": true,
+    "packageManagersRemoved": true,
+    "hasHealthcheck": true
+  },
+  "pipeline": {
+    "secretScanRequired": true,
+    "sbomRequired": true,
+    "vulnerabilityScanRequired": true,
+    "dockerfileLintRequired": true,
+    "workflowLintRequired": true,
+    "policyScanRequired": true
+  },
+  "release": {
+    "sbomFormat": "cyclonedx-json",
+    "maxAllowedSeverity": "critical",
+    "requiresManualExceptionReview": true
+  }
+}
